@@ -1,0 +1,49 @@
+version: 2
+
+# Raw data sources from Airbyte
+# These will be the tables that Airbyte loads into PostgreSQL
+
+sources:
+  - name: airbyte_raw
+    description: "Raw data loaded by Airbyte from various healthcare sources"
+    schema: raw_data
+    tables:
+      - name: patients_raw
+        description: "Raw patient data from source systems"
+        columns:
+          - name: _airbyte_ab_id
+            description: "Airbyte internal ID"
+          - name: _airbyte_emitted_at
+            description: "Timestamp when record was extracted"
+          - name: _airbyte_data
+            description: "JSON blob containing the actual data"
+            
+      - name: appointments_raw
+        description: "Raw appointment data from source systems"
+        columns:
+          - name: _airbyte_ab_id
+            description: "Airbyte internal ID"
+          - name: _airbyte_emitted_at
+            description: "Timestamp when record was extracted"
+          - name: _airbyte_data
+            description: "JSON blob containing the actual data"
+            
+      - name: doctors_raw
+        description: "Raw doctor data from source systems"
+        columns:
+          - name: _airbyte_ab_id
+            description: "Airbyte internal ID"
+          - name: _airbyte_emitted_at
+            description: "Timestamp when record was extracted"
+          - name: _airbyte_data
+            description: "JSON blob containing the actual data"
+            
+      - name: prescriptions_raw
+        description: "Raw prescription data from source systems"
+        columns:
+          - name: _airbyte_ab_id
+            description: "Airbyte internal ID"
+          - name: _airbyte_emitted_at
+            description: "Timestamp when record was extracted"
+          - name: _airbyte_data
+            description: "JSON blob containing the actual data"

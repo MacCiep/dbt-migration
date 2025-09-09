@@ -1,0 +1,113 @@
+version: 2
+
+sources:
+  - name: healthcare
+    description: "Healthcare database containing patient, doctor, appointment, and prescription data"
+    schema: public  # Tables are in the public schema
+    tables:
+      - name: patients
+        description: "Patient demographic and contact information"
+        columns:
+          - name: id
+            description: "Unique identifier for each patient"
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: "Patient full name"
+            tests:
+              - not_null
+          - name: date_of_birth
+            description: "Patient date of birth"
+            tests:
+              - not_null
+          - name: gender
+            description: "Patient gender"
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['Male', 'Female', 'Other', 'male', 'female', 'other']
+          - name: created_at
+            description: "Record creation timestamp"
+          - name: updated_at
+            description: "Record last update timestamp"
+            
+      - name: doctors
+        description: "Doctor information including specialty"
+        columns:
+          - name: id
+            description: "Unique identifier for each doctor"
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: "Doctor full name"
+            tests:
+              - not_null
+          - name: specialty
+            description: "Medical specialty"
+            tests:
+              - not_null
+          - name: created_at
+            description: "Record creation timestamp"
+          - name: updated_at
+            description: "Record last update timestamp"
+            
+      - name: appointments
+        description: "Appointment bookings between patients and doctors"
+        columns:
+          - name: id
+            description: "Unique identifier for each appointment"
+            tests:
+              - unique
+              - not_null
+          - name: patient_id
+            description: "Foreign key to patients table"
+            tests:
+              - not_null
+              - relationships:
+                  to: source('healthcare', 'patients')
+                  field: id
+          - name: doctor_id
+            description: "Foreign key to doctors table"
+            tests:
+              - not_null
+              - relationships:
+                  to: source('healthcare', 'doctors')
+                  field: id
+          - name: appointment_date
+            description: "Date of the appointment"
+            tests:
+              - not_null
+          - name: reason
+            description: "Reason for the appointment"
+          - name: created_at
+            description: "Record creation timestamp"
+          - name: updated_at
+            description: "Record last update timestamp"
+            
+      - name: prescriptions
+        description: "Medication prescriptions linked to appointments"
+        columns:
+          - name: id
+            description: "Unique identifier for each prescription"
+            tests:
+              - unique
+              - not_null
+          - name: appointment_id
+            description: "Foreign key to appointments table"
+            tests:
+              - not_null
+              - relationships:
+                  to: source('healthcare', 'appointments')
+                  field: id
+          - name: medication
+            description: "Name of prescribed medication"
+            tests:
+              - not_null
+          - name: dosage
+            description: "Prescribed dosage"
+            tests:
+              - not_null
+          - name: instructions
+            description: "Prescription instructions"

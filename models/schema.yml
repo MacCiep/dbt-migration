@@ -1,0 +1,330 @@
+version: 2
+
+models:
+  # Staging Models
+  - name: stg_patients
+    description: |
+      Staging model for patient data with demographic standardization and age calculations.
+      
+      This model serves as the foundation for all patient analytics by cleaning and standardizing
+      raw patient data from the source system. It includes calculated fields for age-based
+      segmentation and data quality filters to ensure reliable downstream analytics.
+      
+      **Key Transformations:**
+      - Age calculation and age group categorization
+      - Gender normalization to lowercase
+      - Name trimming and standardization
+      - Data quality filtering for completeness
+      
+    columns:
+      - name: patient_id
+        description: Unique identifier for each patient (primary key)
+        tests:
+          - not_null
+          - unique
+      - name: patient_name
+        description: Cleaned and trimmed patient full name
+        tests:
+          - not_null
+      - name: date_of_birth
+        description: Patient date of birth for age calculations
+        tests:
+          - not_null
+      - name: gender
+        description: Patient gender (normalized to lowercase)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['male', 'female', 'other']
+      - name: age
+        description: Calculated current age in years based on date of birth
+        tests:
+          - not_null
+      - name: age_group
+        description: Categorized age group (Minor <18, Adult 18-64, Senior 65+)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Minor', 'Adult', 'Senior']
+
+  - name: stg_doctors
+    description: |
+      Staging model for doctor data with specialty normalization and standardization.
+      
+      This model cleans doctor information and applies business rules to standardize
+      medical specialties, enabling consistent reporting and analysis across the
+      healthcare system.
+      
+      **Key Transformations:**
+      - Medical specialty normalization and standardization
+      - Name trimming and case standardization
+      - Data quality filtering for completeness
+      
+    columns:
+      - name: doctor_id
+        description: Unique identifier for each doctor (primary key)
+        tests:
+          - not_null
+          - unique
+      - name: doctor_name
+        description: Cleaned and trimmed doctor full name
+        tests:
+          - not_null
+      - name: specialty
+        description: Original medical specialty from source system
+        tests:
+          - not_null
+      - name: normalized_specialty
+        description: Standardized medical specialty for consistent reporting
+        tests:
+          - not_null
+
+  - name: stg_appointments
+    description: |
+      Staging model for appointment data with timing categorizations and date analytics.
+      
+      This model enriches appointment data with calculated fields for time-based analysis,
+      including categorizations for timing relative to current date and calendar-based
+      dimensions for operational reporting.
+      
+      **Key Transformations:**
+      - Appointment timing categorization (Past/Today/Future)
+      - Calendar dimension extraction (year, month, day of week)
+      - Weekend vs weekday categorization
+      - Appointment reason standardization
+      
+    columns:
+      - name: appointment_id
+        description: Unique identifier for each appointment (primary key)
+        tests:
+          - not_null
+          - unique
+      - name: patient_id
+        description: Foreign key reference to patient
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_patients')
+              field: patient_id
+      - name: doctor_id
+        description: Foreign key reference to doctor
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_doctors')
+              field: doctor_id
+      - name: appointment_date
+        description: Date of the scheduled appointment
+        tests:
+          - not_null
+      - name: appointment_timing
+        description: Timing category relative to current date (Past/Today/Future)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Past', 'Today', 'Future']
+      - name: weekend_indicator
+        description: Weekend vs weekday categorization for operational analysis
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Weekend', 'Weekday']
+
+  - name: stg_prescriptions
+    description: |
+      Staging model for prescription data with medication categorization and dosing standardization.
+      
+      This model enhances prescription data with therapeutic categorization and dosing
+      frequency standardization to support pharmacy management and clinical analytics.
+      
+      **Key Transformations:**
+      - Medication therapeutic category classification
+      - Dosing frequency standardization from instructions
+      - Medication name and dosage standardization
+      - Data quality filtering for completeness
+      
+    columns:
+      - name: prescription_id
+        description: Unique identifier for each prescription (primary key)
+        tests:
+          - not_null
+          - unique
+      - name: appointment_id
+        description: Foreign key reference to appointment
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_appointments')
+              field: appointment_id
+      - name: medication_name
+        description: Cleaned and standardized medication name
+        tests:
+          - not_null
+      - name: medication_category
+        description: Therapeutic category classification (Pain Relief, Cardiovascular, etc.)
+        tests:
+          - not_null
+      - name: dosing_frequency
+        description: Standardized dosing frequency from instructions
+        tests:
+          - not_null
+
+  # Intermediate Models
+  - name: int_appointments_enriched
+    description: |
+      Intermediate model joining appointments with patient and doctor context for comprehensive analysis.
+      
+      This denormalized view combines appointment data with related patient demographics and
+      doctor information to enable rich analytics and reporting across multiple dimensions.
+      
+      **Business Value:**
+      - Single source for appointment analytics with full context
+      - Enables cross-dimensional analysis (demographics + specialty + timing)
+      - Foundation for appointment-based KPIs and operational metrics
+      
+    columns:
+      - name: appointment_id
+        description: Unique appointment identifier
+        tests:
+          - not_null
+          - unique
+      - name: patient_name
+        description: Patient name for reporting and identification
+      - name: doctor_name
+        description: Doctor name for provider analytics
+      - name: normalized_specialty
+        description: Standardized medical specialty for consistent reporting
+
+  - name: int_prescriptions_enriched
+    description: |
+      Intermediate model joining prescriptions with full appointment, patient, and doctor context.
+      
+      This comprehensive view enables detailed medication analytics by connecting prescription
+      data with the complete clinical and demographic context of each prescribing event.
+      
+      **Business Value:**
+      - Complete medication analytics with clinical context
+      - Enables prescribing pattern analysis by demographics and specialty
+      - Foundation for pharmacy management and drug utilization studies
+      
+    columns:
+      - name: prescription_id
+        description: Unique prescription identifier
+        tests:
+          - not_null
+          - unique
+      - name: medication_category
+        description: Therapeutic category for medication grouping
+      - name: normalized_specialty
+        description: Prescribing doctor's specialty for pattern analysis
+
+  # Mart Models
+  - name: mart_patient_analytics
+    description: |
+      **Patient Analytics Mart - Comprehensive Patient Insights and Healthcare Utilization**
+      
+      Business-ready analytics table providing patient-level insights for care management,
+      population health, and patient engagement initiatives. Aggregates all patient interactions
+      across appointments and prescriptions.
+      
+      **Key Business Questions Answered:**
+      - Which patients have the highest healthcare utilization?
+      - What are the care completion patterns across patient demographics?
+      - Who are the high-risk patients requiring intervention?
+      - What is the medication complexity by patient group?
+      
+    columns:
+      - name: patient_id
+        description: Unique patient identifier (primary key)
+        tests:
+          - not_null
+          - unique
+      - name: total_appointments
+        description: Lifetime total number of appointments scheduled
+      - name: completed_appointments
+        description: Number of appointments completed successfully
+      - name: unique_doctors_visited
+        description: Number of different doctors seen (care fragmentation indicator)
+      - name: total_prescriptions
+        description: Lifetime total number of prescriptions received
+
+  - name: mart_doctor_analytics
+    description: |
+      **Doctor Analytics Mart - Physician Performance and Productivity Insights**
+      
+      Comprehensive doctor performance analytics supporting physician management,
+      quality improvement, and operational optimization across all healthcare providers.
+      
+      **Key Business Questions Answered:**
+      - Which doctors have the highest patient completion rates?
+      - What are the productivity patterns by medical specialty?
+      - Who are the high-volume prescribers in each therapeutic area?
+      - What is the patient panel diversity across providers?
+      
+    columns:
+      - name: doctor_id
+        description: Unique doctor identifier (primary key)
+        tests:
+          - not_null
+          - unique
+      - name: total_appointments
+        description: Lifetime total appointments scheduled
+      - name: completion_rate_pct
+        description: Percentage of scheduled appointments completed
+      - name: unique_patients_seen
+        description: Number of different patients in doctor's panel
+      - name: total_prescriptions
+        description: Lifetime total prescriptions written
+
+  - name: mart_appointment_analytics
+    description: |
+      **Appointment Analytics Mart - Operational Efficiency and Access Management**
+      
+      Time-series analytics for appointment scheduling optimization, capacity planning,
+      and operational efficiency across the healthcare system.
+      
+      **Key Business Questions Answered:**
+      - What are the daily appointment volume trends?
+      - Which days have the highest no-show rates?
+      - How do completion rates vary by demographics?
+      - What are the seasonal patterns in healthcare utilization?
+      
+    columns:
+      - name: appointment_date
+        description: Date of appointments (grain of analysis)
+        tests:
+          - not_null
+          - unique
+      - name: total_appointments
+        description: Total appointments scheduled on this date
+      - name: completion_rate_pct
+        description: Percentage of appointments completed on this date
+      - name: no_show_rate_pct
+        description: Percentage of appointments with no-shows on this date
+
+  - name: mart_prescription_analytics
+    description: |
+      **Prescription Analytics Mart - Medication Management and Pharmacy Insights**
+      
+      Comprehensive medication analytics supporting pharmacy operations, clinical decision
+      support, and pharmaceutical management across therapeutic categories.
+      
+      **Key Business Questions Answered:**
+      - Which medications have the highest utilization?
+      - What are the prescribing patterns by therapeutic category?
+      - How do medication needs vary by patient demographics?
+      - Which specialties prescribe specific drug classes?
+      
+    columns:
+      - name: medication_name
+        description: Name of prescribed medication
+        tests:
+          - not_null
+      - name: medication_category
+        description: Therapeutic category classification
+        tests:
+          - not_null
+      - name: total_prescriptions
+        description: Total number of times this medication was prescribed
+      - name: unique_patients_prescribed
+        description: Number of different patients who received this medication

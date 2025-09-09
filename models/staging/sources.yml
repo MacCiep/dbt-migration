@@ -1,0 +1,103 @@
+version: 2
+
+sources:
+  - name: healthcare_source
+    description: "Source tables from Azure PostgreSQL database for healthcare migration to Google BigQuery"
+    database: "{{ env_var('SOURCE_DB_NAME', 'healthcare_migration') }}"
+    schema: "{{ env_var('SOURCE_SCHEMA', 'public') }}"
+
+    tables:
+      - name: doctors
+        description: "Basic doctor information from Azure database"
+        columns:
+          - name: id
+            description: "Unique doctor identifier"
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: "Doctor's full name"
+            tests:
+              - not_null
+          - name: specialty
+            description: "Medical specialty"
+            tests:
+              - not_null
+
+      - name: patients
+        description: "Basic patient information from Azure database"
+        columns:
+          - name: id
+            description: "Unique patient identifier"
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: "Patient's full name"
+            tests:
+              - not_null
+          - name: date_of_birth
+            description: "Patient's date of birth"
+            tests:
+              - not_null
+          - name: gender
+            description: "Patient's gender"
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['Male', 'Female', 'Other']
+
+      - name: appointments
+        description: "Appointment records from Azure database"
+        columns:
+          - name: id
+            description: "Unique appointment identifier"
+            tests:
+              - unique
+              - not_null
+          - name: patient_id
+            description: "Reference to patient"
+            tests:
+              - not_null
+              - relationships:
+                  to: ref('stg_patients_enhanced')
+                  field: id
+          - name: doctor_id
+            description: "Reference to doctor"
+            tests:
+              - not_null
+              - relationships:
+                  to: ref('stg_doctors_enhanced')
+                  field: id
+          - name: appointment_date
+            description: "Date and time of appointment"
+            tests:
+              - not_null
+          - name: reason
+            description: "Reason for appointment"
+
+      - name: prescriptions
+        description: "Prescription records from Azure database"
+        columns:
+          - name: id
+            description: "Unique prescription identifier"
+            tests:
+              - unique
+              - not_null
+          - name: appointment_id
+            description: "Reference to appointment"
+            tests:
+              - not_null
+              - relationships:
+                  to: ref('stg_appointments_enhanced')
+                  field: id
+          - name: medication
+            description: "Medication name"
+            tests:
+              - not_null
+          - name: dosage
+            description: "Medication dosage"
+            tests:
+              - not_null
+          - name: instructions
+            description: "Usage instructions"

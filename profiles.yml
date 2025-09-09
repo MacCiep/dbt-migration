@@ -1,0 +1,45 @@
+healthcare_migration:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_DB_HOST', 'localhost') }}"
+      user: "{{ env_var('DBT_DB_USER', 'maciejciepluch') }}"
+      password: "{{ env_var('DBT_DB_PASSWORD', 'postgresql1234') }}"
+      port: 5432
+      dbname: "{{ env_var('DBT_DB_NAME', 'healthcare_migration') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'public') }}"
+      threads: 4
+      keepalives_idle: 0
+
+    prod:
+      type: postgres
+      host: "{{ env_var('PROD_DB_HOST') }}"
+      user: "{{ env_var('PROD_DB_USER') }}"
+      password: "{{ env_var('PROD_DB_PASSWORD') }}"
+      port: 5432
+      dbname: "{{ env_var('PROD_DB_NAME') }}"
+      schema: "{{ env_var('PROD_SCHEMA', 'public') }}"
+      threads: 8
+      keepalives_idle: 0
+
+    # Google BigQuery Configuration for Migration
+    bigquery_dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_DATASET', 'healthcare_migration_dev') }}"
+      threads: 4
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      priority: interactive
+
+    bigquery_prod:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_DATASET_PROD', 'healthcare_migration_prod') }}"
+      threads: 8
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      priority: batch

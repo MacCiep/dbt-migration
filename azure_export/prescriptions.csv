@@ -1,0 +1,191 @@
+id,appointment_id,medication,dosage,instructions
+1,11,Aspirin,100mg,Take once daily
+2,12,Ibuprofen,200mg,Take after meals
+3,13,Metoprolol,50mg,Take twice daily
+4,14,Sumatriptan,50mg,Take at onset of migraine
+5,15,Vitamin D,1000 IU,Take once daily
+6,16,Paracetamol,500mg,Take as needed for pain
+7,17,Amoxicillin,500mg,Take every 8 hours
+8,18,Lisinopril,10mg,Take once daily
+9,19,Atorvastatin,20mg,Take once daily
+10,20,Omeprazole,20mg,Take before breakfast
+11,21,Aspirin,100mg,Take once daily
+12,22,Ibuprofen,200mg,Take after meals
+13,23,Metoprolol,50mg,Take twice daily
+14,24,Sumatriptan,50mg,Take at onset of migraine
+15,25,Vitamin D,1000 IU,Take once daily
+16,26,Paracetamol,500mg,Take as needed for pain
+17,27,Amoxicillin,500mg,Take every 8 hours
+18,28,Lisinopril,10mg,Take once daily
+19,29,Atorvastatin,20mg,Take once daily
+20,30,Omeprazole,20mg,Take before breakfast
+21,31,Aspirin,100mg,Take once daily
+22,32,Ibuprofen,200mg,Take after meals
+23,33,Metoprolol,50mg,Take twice daily
+24,34,Sumatriptan,50mg,Take at onset of migraine
+25,35,Vitamin D,1000 IU,Take once daily
+26,36,Paracetamol,500mg,Take as needed for pain
+27,37,Amoxicillin,500mg,Take every 8 hours
+28,38,Lisinopril,10mg,Take once daily
+29,39,Atorvastatin,20mg,Take once daily
+30,40,Omeprazole,20mg,Take before breakfast
+31,41,Aspirin,100mg,Take once daily
+32,42,Ibuprofen,200mg,Take after meals
+33,43,Metoprolol,50mg,Take twice daily
+34,44,Sumatriptan,50mg,Take at onset of migraine
+35,45,Vitamin D,1000 IU,Take once daily
+36,46,Paracetamol,500mg,Take as needed for pain
+37,47,Amoxicillin,500mg,Take every 8 hours
+38,48,Lisinopril,10mg,Take once daily
+39,49,Atorvastatin,20mg,Take once daily
+40,50,Omeprazole,20mg,Take before breakfast
+41,51,Aspirin,100mg,Take once daily
+42,52,Ibuprofen,200mg,Take after meals
+43,53,Metoprolol,50mg,Take twice daily
+44,54,Sumatriptan,50mg,Take at onset of migraine
+45,55,Vitamin D,1000 IU,Take once daily
+46,56,Paracetamol,500mg,Take as needed for pain
+47,57,Amoxicillin,500mg,Take every 8 hours
+48,58,Lisinopril,10mg,Take once daily
+49,59,Atorvastatin,20mg,Take once daily
+50,60,Omeprazole,20mg,Take before breakfast
+51,61,Aspirin,100mg,Take once daily
+52,62,Ibuprofen,200mg,Take after meals
+53,63,Metoprolol,50mg,Take twice daily
+54,64,Sumatriptan,50mg,Take at onset of migraine
+55,65,Vitamin D,1000 IU,Take once daily
+56,66,Paracetamol,500mg,Take as needed for pain
+57,67,Amoxicillin,500mg,Take every 8 hours
+58,68,Lisinopril,10mg,Take once daily
+59,69,Atorvastatin,20mg,Take once daily
+60,70,Omeprazole,20mg,Take before breakfast
+61,71,Aspirin,100mg,Take once daily
+62,72,Ibuprofen,200mg,Take after meals
+63,73,Metoprolol,50mg,Take twice daily
+64,74,Sumatriptan,50mg,Take at onset of migraine
+65,75,Vitamin D,1000 IU,Take once daily
+66,76,Paracetamol,500mg,Take as needed for pain
+67,77,Amoxicillin,500mg,Take every 8 hours
+68,78,Lisinopril,10mg,Take once daily
+69,79,Atorvastatin,20mg,Take once daily
+70,80,Omeprazole,20mg,Take before breakfast
+71,81,Aspirin,100mg,Take once daily
+72,82,Ibuprofen,200mg,Take after meals
+73,83,Metoprolol,50mg,Take twice daily
+74,84,Sumatriptan,50mg,Take at onset of migraine
+75,85,Vitamin D,1000 IU,Take once daily
+76,86,Paracetamol,500mg,Take as needed for pain
+77,87,Amoxicillin,500mg,Take every 8 hours
+78,88,Lisinopril,10mg,Take once daily
+79,89,Atorvastatin,20mg,Take once daily
+80,90,Omeprazole,20mg,Take before breakfast
+81,91,Aspirin,100mg,Take once daily
+82,92,Ibuprofen,200mg,Take after meals
+83,93,Metoprolol,50mg,Take twice daily
+84,94,Sumatriptan,50mg,Take at onset of migraine
+85,95,Vitamin D,1000 IU,Take once daily
+86,96,Paracetamol,500mg,Take as needed for pain
+87,97,Amoxicillin,500mg,Take every 8 hours
+88,98,Lisinopril,10mg,Take once daily
+89,99,Atorvastatin,20mg,Take once daily
+90,100,Omeprazole,20mg,Take before breakfast
+91,101,Aspirin,100mg,Take once daily
+92,102,Ibuprofen,200mg,Take after meals
+93,103,Metoprolol,50mg,Take twice daily
+94,104,Sumatriptan,50mg,Take at onset of migraine
+95,105,Vitamin D,1000 IU,Take once daily
+96,106,Paracetamol,500mg,Take as needed for pain
+97,107,Amoxicillin,500mg,Take every 8 hours
+98,108,Lisinopril,10mg,Take once daily
+99,109,Atorvastatin,20mg,Take once daily
+100,110,Omeprazole,20mg,Take before breakfast
+101,111,Aspirin,100mg,Take once daily
+102,112,Ibuprofen,200mg,Take after meals
+103,113,Metoprolol,50mg,Take twice daily
+104,114,Sumatriptan,50mg,Take at onset of migraine
+105,115,Vitamin D,1000 IU,Take once daily
+106,116,Paracetamol,500mg,Take as needed for pain
+107,117,Amoxicillin,500mg,Take every 8 hours
+108,118,Lisinopril,10mg,Take once daily
+109,119,Atorvastatin,20mg,Take once daily
+110,120,Omeprazole,20mg,Take before breakfast
+111,121,Aspirin,100mg,Take once daily
+112,122,Ibuprofen,200mg,Take after meals
+113,123,Metoprolol,50mg,Take twice daily
+114,124,Sumatriptan,50mg,Take at onset of migraine
+115,125,Vitamin D,1000 IU,Take once daily
+116,126,Paracetamol,500mg,Take as needed for pain
+117,127,Amoxicillin,500mg,Take every 8 hours
+118,128,Lisinopril,10mg,Take once daily
+119,129,Atorvastatin,20mg,Take once daily
+120,130,Omeprazole,20mg,Take before breakfast
+121,131,Aspirin,100mg,Take once daily
+122,132,Ibuprofen,200mg,Take after meals
+123,133,Metoprolol,50mg,Take twice daily
+124,134,Sumatriptan,50mg,Take at onset of migraine
+125,135,Vitamin D,1000 IU,Take once daily
+126,136,Paracetamol,500mg,Take as needed for pain
+127,137,Amoxicillin,500mg,Take every 8 hours
+128,138,Lisinopril,10mg,Take once daily
+129,139,Atorvastatin,20mg,Take once daily
+130,140,Omeprazole,20mg,Take before breakfast
+131,141,Aspirin,100mg,Take once daily
+132,142,Ibuprofen,200mg,Take after meals
+133,143,Metoprolol,50mg,Take twice daily
+134,144,Sumatriptan,50mg,Take at onset of migraine
+135,145,Vitamin D,1000 IU,Take once daily
+136,146,Paracetamol,500mg,Take as needed for pain
+137,147,Amoxicillin,500mg,Take every 8 hours
+138,148,Lisinopril,10mg,Take once daily
+139,149,Atorvastatin,20mg,Take once daily
+140,150,Omeprazole,20mg,Take before breakfast
+141,151,Aspirin,100mg,Take once daily
+142,152,Ibuprofen,200mg,Take after meals
+143,153,Metoprolol,50mg,Take twice daily
+144,154,Sumatriptan,50mg,Take at onset of migraine
+145,155,Vitamin D,1000 IU,Take once daily
+146,156,Paracetamol,500mg,Take as needed for pain
+147,157,Amoxicillin,500mg,Take every 8 hours
+148,158,Lisinopril,10mg,Take once daily
+149,159,Atorvastatin,20mg,Take once daily
+150,160,Omeprazole,20mg,Take before breakfast
+151,161,Aspirin,100mg,Take once daily
+152,162,Ibuprofen,200mg,Take after meals
+153,163,Metoprolol,50mg,Take twice daily
+154,164,Sumatriptan,50mg,Take at onset of migraine
+155,165,Vitamin D,1000 IU,Take once daily
+156,166,Paracetamol,500mg,Take as needed for pain
+157,167,Amoxicillin,500mg,Take every 8 hours
+158,168,Lisinopril,10mg,Take once daily
+159,169,Atorvastatin,20mg,Take once daily
+160,170,Omeprazole,20mg,Take before breakfast
+161,171,Aspirin,100mg,Take once daily
+162,172,Ibuprofen,200mg,Take after meals
+163,173,Metoprolol,50mg,Take twice daily
+164,174,Sumatriptan,50mg,Take at onset of migraine
+165,175,Vitamin D,1000 IU,Take once daily
+166,176,Paracetamol,500mg,Take as needed for pain
+167,177,Amoxicillin,500mg,Take every 8 hours
+168,178,Lisinopril,10mg,Take once daily
+169,179,Atorvastatin,20mg,Take once daily
+170,180,Omeprazole,20mg,Take before breakfast
+171,181,Aspirin,100mg,Take once daily
+172,182,Ibuprofen,200mg,Take after meals
+173,183,Metoprolol,50mg,Take twice daily
+174,184,Sumatriptan,50mg,Take at onset of migraine
+175,185,Vitamin D,1000 IU,Take once daily
+176,186,Paracetamol,500mg,Take as needed for pain
+177,187,Amoxicillin,500mg,Take every 8 hours
+178,188,Lisinopril,10mg,Take once daily
+179,189,Atorvastatin,20mg,Take once daily
+180,190,Omeprazole,20mg,Take before breakfast
+181,191,Aspirin,100mg,Take once daily
+182,192,Ibuprofen,200mg,Take after meals
+183,193,Metoprolol,50mg,Take twice daily
+184,194,Sumatriptan,50mg,Take at onset of migraine
+185,195,Vitamin D,1000 IU,Take once daily
+186,196,Paracetamol,500mg,Take as needed for pain
+187,197,Amoxicillin,500mg,Take every 8 hours
+188,198,Lisinopril,10mg,Take once daily
+189,199,Atorvastatin,20mg,Take once daily
+190,200,Omeprazole,20mg,Take before breakfast

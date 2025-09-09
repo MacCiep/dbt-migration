@@ -1,0 +1,20 @@
+# Step 1: Navigate to the directory with CSV files
+cd /Users/maciejciepluch/migration_project/azure_export
+
+# Step 2: Connect to default database first
+psql -h simple-database-test.postgres.database.azure.com \
+     -U inuiVdDok6uEEtQUWACC \
+     -d postgres
+
+# Step 3: Create the healthcare_migration database
+CREATE DATABASE healthcare_migration;
+
+# Step 4: Connect to the new database
+\c healthcare_migration;
+
+# Step 5: Create tables and import data (relative paths work now)
+\i create_tables.sql
+\copy patients FROM 'patients.csv' WITH CSV HEADER;
+\copy doctors FROM 'doctors.csv' WITH CSV HEADER;
+\copy appointments FROM 'appointments.csv' WITH CSV HEADER;
+\copy prescriptions FROM 'prescriptions.csv' WITH CSV HEADER;

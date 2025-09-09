@@ -1,0 +1,57 @@
+name: 'healthcare_migration'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'healthcare_migration'
+
+# These configurations specify where dbt should look for different types of files.
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"  # directory which will store compiled SQL files
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+models:
+  healthcare_migration:
+    # Apply to all files under models/
+    +materialized: table
+    staging:
+      +materialized: view
+      +tags: ["staging"]
+    marts:
+      +materialized: table
+      +tags: ["marts"]
+      # Custom naming for simpler table names
+      doctors:
+        +materialized: table
+      patients:
+        +materialized: table
+      appointments:
+        +materialized: table
+      prescriptions:
+        +materialized: table
+    intermediate:
+      +materialized: view
+      +tags: ["intermediate"]
+
+# Configuring seeds
+seeds:
+  healthcare_migration:
+    +quote_columns: false
+
+# Configuring tests
+tests:
+  +store_failures: true
+
+# Configuring snapshots
+snapshots:
+  healthcare_migration:
+    +target_schema: snapshots

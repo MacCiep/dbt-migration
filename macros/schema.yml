@@ -1,0 +1,135 @@
+version: 2
+
+macros:
+  - name: calculate_age
+    description: |
+      **Age Calculation Macro**
+      
+      Calculates current age in years from a date of birth column using PostgreSQL's
+      AGE function for precise age calculations that account for leap years and
+      varying month lengths.
+      
+      **Parameters:**
+      - `date_of_birth_column`: Column containing date of birth values
+      
+      **Returns:** Integer representing current age in years
+      
+      **Usage Examples:**
+      ```sql
+      SELECT 
+          patient_name,
+          {{ calculate_age('date_of_birth') }} as current_age
+      FROM patients
+      ```
+      
+      **Business Applications:**
+      - Patient demographic analysis and segmentation
+      - Age-based clinical protocol determination
+      - Insurance eligibility and billing calculations
+      - Population health and epidemiological studies
+
+  - name: age_group
+    description: |
+      **Age Group Categorization Macro**
+      
+      Standardizes patient age categorization into healthcare industry-standard
+      age groups for consistent demographic analysis and reporting across the
+      healthcare system.
+      
+      **Parameters:**
+      - `age_column`: Column containing numeric age values
+      
+      **Returns:** String category ('Minor', 'Adult', 'Senior')
+      
+      **Age Group Definitions:**
+      - **Minor (0-17 years):** Pediatric patients requiring specialized care protocols
+      - **Adult (18-64 years):** Working-age patients with standard care approaches  
+      - **Senior (65+ years):** Medicare-eligible patients with geriatric considerations
+      
+      **Usage Examples:**
+      ```sql
+      SELECT 
+          patient_name,
+          age,
+          {{ age_group('age') }} as age_category
+      FROM patient_demographics
+      ```
+      
+      **Business Applications:**
+      - Care protocol and treatment guideline application
+      - Insurance and billing category determination
+      - Resource planning and capacity management
+      - Quality metrics and outcomes reporting by age group
+
+  - name: normalize_gender
+    description: |
+      **Gender Normalization Macro**
+      
+      Standardizes gender values by converting to lowercase and trimming whitespace
+      to ensure consistent categorization and eliminate data quality issues from
+      case variations and formatting inconsistencies.
+      
+      **Parameters:**
+      - `gender_column`: Column containing gender values
+      
+      **Returns:** Lowercase, trimmed string ('male', 'female', 'other')
+      
+      **Data Quality Improvements:**
+      - Handles case variations (Male, MALE, male → male)
+      - Removes leading/trailing whitespace
+      - Enables consistent grouping, filtering, and analysis
+      
+      **Usage Examples:**
+      ```sql
+      SELECT 
+          patient_name,
+          {{ normalize_gender('gender') }} as standardized_gender
+      FROM patient_demographics
+      ```
+      
+      **Business Applications:**
+      - Demographic reporting and population health analysis
+      - Clinical research and outcomes studies
+      - Healthcare equity and access analysis
+      - Patient segmentation for targeted interventions
+
+  - name: completion_rate
+    description: |
+      **Completion Rate Calculation Macro**
+      
+      Calculates percentage completion rates for healthcare operational metrics
+      with built-in safety checks to prevent division by zero errors and ensure
+      consistent rounding across all rate calculations.
+      
+      **Parameters:**
+      - `completed_count`: Number or expression for completed events
+      - `total_count`: Number or expression for total events
+      
+      **Returns:** Decimal percentage rounded to 2 decimal places
+      
+      **Safety Features:**
+      - Division by zero protection using NULLIF
+      - Returns NULL for zero total count (mathematically appropriate)
+      - Standardized rounding for consistent reporting
+      
+      **Usage Examples:**
+      ```sql
+      SELECT 
+          doctor_name,
+          {{ completion_rate('completed_appointments', 'total_appointments') }} as completion_rate_pct
+      FROM doctor_metrics
+      ```
+      
+      **Business Applications:**
+      - Appointment completion and no-show rate analysis
+      - Provider productivity and efficiency metrics
+      - Patient engagement and adherence monitoring
+      - Quality improvement and performance benchmarking
+      - Operational KPI calculation and dashboard reporting
+      
+      **Common Use Cases:**
+      - Appointment completion rates
+      - Prescription adherence rates  
+      - Care plan completion rates
+      - Treatment protocol compliance rates
+      - Patient follow-up completion rates
